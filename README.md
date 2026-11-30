@@ -1,87 +1,247 @@
-# 🔄 ERP Integration & Standardization Project
+# UnifyERP
 
-This project provides a comprehensive solution for **standardizing ERP systems**, ensuring smooth integration, reliable data exchange, and long-term maintainability across platforms like SAP, Oracle, and Microsoft Dynamics.
+UnifyERP is an ERP integration middleware that maps invoice and job data from multiple ERP systems—such as SAP, Oracle, and Microsoft Dynamics—into one standardized JSON schema.
 
----
+It provides a single API layer for downstream applications, reducing the need to build and maintain separate integrations for every ERP source.
 
-## 🚀 Key Features
+**Live demo:** https://unify-erp.vercel.app/
 
-### ✅ 1. **Standardized API Framework**
-A universal, adaptive API framework capable of working across multiple ERP architectures, enabling plug-and-play integration with minimal configuration.
+## The problem
 
-### ✅ 2. **Automated Data Mapping Tools**
-Custom-built tools that automatically normalize and map invoice/job data from different ERP formats (e.g., SAP, Oracle, Microsoft Dynamics) into a standardized schema.
+Enterprise teams often need to integrate with several ERP systems. Each system uses different field names, data formats, authentication methods, and API conventions.
 
-### ✅ 3. **Robust Security Protocols**
-Advanced security protocols using encryption, token-based authentication, and secure access control to protect sensitive business and financial data during transactions.
+UnifyERP normalizes ERP-specific invoice and job data into a common schema, so consuming applications can work with one predictable data model.
 
-### ✅ 4. **Scalable Architecture**
-Built with scalability in mind — the APIs are capable of handling high volumes of transactional data without performance bottlenecks. Can handle high transactional loads with connection pooling and load balancing.
+```text
+SAP ────────┐
+            ├──> UnifyERP transformation layer ──> Standardized JSON API
+Oracle ─────┤
+            │
+Dynamics ───┘
+```
 
-### ✅ 5. **Dynamic Maintenance Mechanism**
-An intelligent, automated update system that detects changes in ERP schemas and adapts the integration logic dynamically to maintain compatibility.
+## Features
 
-### ✅ 6. **Comprehensive Documentation Generator**
-A built-in documentation engine that creates standardized API docs for developers, ensuring consistency, clarity, and ease of onboarding.
+- Standardized JSON schema for ERP invoice and job data
+- ERP-specific mapping configurations for SAP, Oracle, and Microsoft Dynamics
+- API layer that accepts ERP data and returns normalized output
+- Sample input and output files for testing integrations
+- Documentation generator based on mapping definitions
+- Frontend dashboard for exploring the integration workflow
 
----
+## What is implemented
 
-## 💎 Bonus Features
+| Capability | Status |
+|---|---|
+| Unified JSON schema | Implemented |
+| SAP, Oracle, and Dynamics sample mappings | Implemented |
+| Data transformation scripts | Implemented |
+| API service | Implemented |
+| Frontend dashboard | Implemented |
+| OAuth 2.0 authentication | Prototype / verify implementation |
+| AI compatibility assessment | Prototype / planned |
+| Predictive integration analytics | Prototype / planned |
+| Automatic schema-change adaptation | Planned |
 
-- 🧠 **AI-driven API Compatibility Assessment**
-  - Uses AI to analyze the target ERP system and suggest compatibility or integration readiness automatically.
+Update the status column to match the actual implementation before publishing.
 
-- 🔍 **Predictive Analytics**
-  - Employs machine learning models to identify potential integration issues before deployment, reducing failure rates and debugging time.
+## Tech stack
 
----
+| Layer | Technologies |
+|---|---|
+| JavaScript backend | Node.js, Express.js |
+| Python backend | Python |
+| Frontend | JavaScript, HTML, CSS |
+| Data modeling | JSON Schema |
+| Security | OAuth 2.0, token-based authentication |
+| Automation | Shell scripts |
+| AI / analytics | Machine learning prototypes |
 
-## 📦 Final Deliverables
+## Project structure
 
-- `standardized_schema.json` – Universal schema for ERP job/invoice data  
-- `samples/` – Example input formats from SAP, Oracle, and Microsoft Dynamics  
-- `transformer/` – Source code to convert any ERP data format into the unified schema  
-- `mappings/` – JSON mapping files for each ERP system  
-- `output/` – Transformed, clean JSON data in standardized structure  
-- `README.md` – Complete documentation (this file)  
-- `security_protocols.md` – Guide for authentication, encryption, and secure deployment  
-- `doc-generator/` – Script to auto-generate developer documentation from mapping configs
+```text
+.
+├── backend/          # JavaScript/Node.js API service
+├── backend_py/       # Python backend or transformation utilities
+├── frontend/         # Web dashboard
+├── samples/          # Example SAP, Oracle, and Dynamics input data
+├── mappings/         # ERP-specific mapping definitions
+├── transformer/      # Data transformation logic
+├── output/           # Standardized transformed output
+├── docs/             # Generated API documentation
+├── standardized_schema.json
+└── README.md
+```
 
----
+## Quickstart
 
-## 📈 Challenges Addressed
+### 1. Clone the repository
 
-To address major industry challenges in ERP integration, the solution incorporates:
+```bash
+git clone [https://github.com/arnavkirti/UnifyERP.git](https://github.com/arnavkirti/UnifyERP.git)
+cd UnifyERP
+```
 
-- ✅ Adaptability across varying ERP architectures  
-- ✅ Seamless, automated normalization of data formats  
-- ✅ Strong protection of business-critical data  
-- ✅ Performance at scale with concurrent transactions  
-- ✅ Continuous adaptability to changing ERP API specifications  
-- ✅ Simplified developer onboarding and documentation
+### 2. Run the JavaScript backend
 
----
+```bash
+cd backend
+npm install
+npm start
+```
 
-## 🧠 Tech Stack
+The API should be available at:
 
-- Node.js / Python  
-- JSON Schema  
-- Express.js (for API framework)  
-- OAuth2.0 for authentication and security
-- Load balancing and connection pooling
-- Shell scripting (for automation & updates)  
-- ML/AI (for predictive features)  
+```text
+http://localhost:3000
+```
 
----
+### 3. Run the Python backend
 
-## 📖 Documentation
+If you are using the Python service or transformation utilities:
 
-Full API documentation is automatically generated in `docs/` based on mapping definitions. Includes:
+```bash
+cd ../backend_py
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+python app.py
+```
 
-- Input/Output schema formats  
-- Endpoint specifications  
-- ERP-specific examples  
-- Version tracking  
+### 4. Run the frontend
 
+```bash
+cd ../frontend
+npm install
+npm run dev
+```
 
-Thanks for reading!
+Open:
+
+```text
+http://localhost:3000
+```
+
+## API usage
+
+### Transform ERP data
+
+Send an ERP-specific invoice or job payload to the transformation endpoint:
+
+```bash
+curl -X POST http://localhost:3000/api/transform \
+  -H "Content-Type: application/json" \
+  -d @samples/sap_invoice.json
+```
+
+Example response:
+
+```json
+{
+  "invoice_id": "INV-001",
+  "vendor": "Acme Corp",
+  "amount": 1250.5,
+  "currency": "USD",
+  "status": "pending",
+  "source_system": "SAP"
+}
+```
+
+Replace the endpoint, sample filename, and response fields with the values implemented in the backend.
+
+## Unified schema
+
+The standardized schema is defined in `standardized_schema.json`.
+
+A normalized invoice record includes fields such as:
+
+| Field | Description |
+|---|---|
+| `invoice_id` | Unique invoice identifier |
+| `vendor` | Supplier or vendor name |
+| `amount` | Invoice amount |
+| `currency` | Currency code |
+| `status` | Invoice processing status |
+| `source_system` | Source ERP system |
+| `created_at` | Record creation timestamp |
+
+Add the complete schema or link directly to `standardized_schema.json`.
+
+## Example transformation
+
+```text
+SAP input:
+{
+  "BELNR": "INV-001",
+  "LIFNR": "Acme Corp",
+  "WRBTR": "1250.50",
+  "WAERS": "USD"
+}
+
+Standardized output:
+{
+  "invoice_id": "INV-001",
+  "vendor": "Acme Corp",
+  "amount": 1250.50,
+  "currency": "USD",
+  "source_system": "SAP"
+}
+```
+
+## Security
+
+- Use HTTPS in production.
+- Store OAuth credentials, API keys, and secrets in environment variables or a secret manager.
+- Do not commit `.env` files, private keys, or credentials.
+- Validate all incoming ERP payloads before transformation.
+- Apply role-based access control for administrative operations.
+- Rate-limit public API endpoints.
+
+## Documentation
+
+The documentation generator creates API documentation from mapping definitions.
+
+To regenerate documentation:
+
+```bash
+cd doc-generator
+# Add the actual command here
+```
+
+Generated documentation includes:
+
+- Input and output schema definitions
+- API endpoint specifications
+- ERP-specific examples
+- Mapping version history
+
+## Demo
+
+The deployed frontend is available at:
+
+https://unify-erp.vercel.app/
+
+Use the demo to explore the ERP integration interface. For API testing, run the backend locally and use the sample files in `samples/`.
+
+## Roadmap
+
+- [ ] Add more ERP connectors
+- [ ] Add automated integration tests
+- [ ] Publish OpenAPI/Swagger documentation
+- [ ] Add authentication flows for SAP and Oracle
+- [ ] Add real-time synchronization
+- [ ] Improve AI-based compatibility assessment
+- [ ] Add performance benchmarks
+
+## Contributing
+
+Contributions are welcome.
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Open a pull request with a clear explanation
+
+## Authors
+
+Built by [Arnav Kirti](https://github.com/arnavkirti) and [Harshit Kumar](https://github.com/harshitk04).
