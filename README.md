@@ -6,6 +6,10 @@ It provides a single API layer for downstream applications, reducing the need to
 
 **Live demo:** https://unify-erp.vercel.app/
 
+## Screenshot
+
+![UnifyERP home page](https://github.com/user-attachments/assets/90628941-f414-45bb-8fa4-b40b22e53e6a)
+
 ## The problem
 
 Enterprise teams often need to integrate with several ERP systems. Each system uses different field names, data formats, authentication methods, and API conventions.
@@ -78,7 +82,7 @@ Update the status column to match the actual implementation before publishing.
 ### 1. Clone the repository
 
 ```bash
-git clone [https://github.com/arnavkirti/UnifyERP.git](https://github.com/arnavkirti/UnifyERP.git)
+git clone https://github.com/arnavkirti/UnifyERP.git
 cd UnifyERP
 ```
 
